@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Discord Relative Timestamp Generator (Shows “in 2 hours”)</title>
+  <meta name="description" content="Generate Discord relative timestamps (<t:R>) so everyone sees the correct local time. Free, fast, no login.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:#0f172a;
+      color:#e5e7eb;
+      margin:0;
+      padding:0;
+      display:flex;
+      justify-content:center;
+      min-height:100vh;
+    }
+    .container {
+      max-width:520px;
+      width:100%;
+      padding:24px;
+    }
+    h1 {
+      font-size:1.6rem;
+      margin-bottom:8px;
+    }
+    p {
+      color:#cbd5f5;
+      font-size:0.95rem;
+    }
+    .box {
+      background:#020617;
+      border-radius:12px;
+      padding:20px;
+      margin-top:16px;
+    }
+    label {
+      display:block;
+      margin-top:12px;
+      font-size:0.9rem;
+    }
+    input, select, button {
+      width:100%;
+      padding:10px;
+      margin-top:6px;
+      border-radius:8px;
+      border:none;
+      font-size:1rem;
+    }
+    button {
+      background:#38bdf8;
+      color:#020617;
+      font-weight:600;
+      cursor:pointer;
+      margin-top:16px;
+    }
+    .result {
+      background:#020617;
+      border:1px dashed #38bdf8;
+      padding:12px;
+      border-radius:8px;
+      margin-top:16px;
+      word-break:break-all;
+    }
+    .copy {
+      background:#22c55e;
+      margin-top:10px;
+    }
+    .preview {
+      margin-top:10px;
+      color:#a5b4fc;
+      font-size:0.9rem;
+    }
+    footer {
+      margin-top:24px;
+      font-size:0.85rem;
+      color:#94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Discord Relative Timestamp Generator</h1>
+    <p>Create <strong>&lt;t:R&gt;</strong> timestamps so Discord shows the correct local time for everyone.</p>
+
+    <div class="box">
+      <label>Date</label>
+      <input type="date" id="date">
+
+      <label>Time</label>
+      <input type="time" id="time">
+
+      <label>Format</label>
+      <select id="format">
+        <option value="R">Relative (in 2 hours)</option>
+        <option value="F">Full Date & Time</option>
+        <option value="t">Short Time</option>
+      </select>
+
+      <button onclick="generate()">Generate Timestamp</button>
+
+      <div id="output" class="result" style="display:none;"></div>
+      <button class="copy" id="copyBtn" style="display:none;" onclick="copy()">Copy</button>
+      <div class="preview" id="preview"></div>
+    </div>
+
+    <footer>
+      Paste the generated code directly into Discord messages or announcements.
+    </footer>
+  </div>
+
+<script>
+function generate() {
+  const date = document.getElementById("date").value;
+  const time = document.getElementById("time").value;
+  const format = document.getElementById("format").value;
+
+  if (!date || !time) {
+    alert("Please select date and time");
+    return;
+  }
+
+  const localDate = new Date(date + "T" + time);
+  const unix = Math.floor(localDate.getTime() / 1000);
+  const code = `<t:${unix}:${format}>`;
+
+  document.getElementById("output").style.display = "block";
+  document.getElementById("copyBtn").style.display = "block";
+  document.getElementById("output").innerText = code;
+
+  document.getElementById("preview").innerText =
+    format === "R"
+      ? "Preview: shows like “in 2 hours”"
+      : "Preview: shows exact date/time in Discord";
+}
+
+function copy() {
+  navigator.clipboard.writeText(document.getElementById("output").innerText);
+  alert("Copied!");
+}
+</script>
+</body>
+</html>
